@@ -36,7 +36,7 @@ ffmpeg -nostdin -hide_banner -loglevel error -y -i before.webm -i after.webm \
   -map "[out]" -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -movflags +faststart out.mp4
 ```
 
-- Upload each `.mp4` as a GitHub PR attachment. Do **not** use `upload-file`; if PR attachment upload is unavailable, keep the `.mp4` out of git and share/embed it directly in the final chat response instead.
+- Upload each `.mp4` as a GitHub PR attachment using `scripts/upload-pr-attachment <out.mp4>` from this skill's directory (uses `gh` auth on `github.com`, no browser sign-in needed). Do **not** use `upload-file`, and do **not** open GitHub/GitCafe in a browser to ask the user to log in. If the upload script fails, keep the `.mp4` out of git and share/embed its local path directly in the final chat response instead.
 
 ## 5. File and babysit the PR
 
