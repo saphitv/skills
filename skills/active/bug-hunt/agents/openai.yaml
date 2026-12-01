@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bug Hunt"
+  short_description: "Find bugs, prove fixes with real UI videos, and file a babysat PR"
+  default_prompt: "Use $bug-hunt to find real user-facing bugs, reproduce and fix them with before-and-after UI videos, and deliver a babysat PR."

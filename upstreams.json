@@ -181,6 +181,13 @@
         "Bundle shadcn’s upstream MIT license as LICENSE. Retain SKILL.md and all three reference guides unchanged; no tracked upstream files are omitted.",
         "Include improve in the current and security-testing profiles."
       ]
+    },
+    "bug-hunt": {
+      "upstream": "local",
+      "adaptations": [
+        "Maintain the bug-hunt skill in this repository; there is no configured external update source.",
+        "Include bug-hunt in the current and security-testing profiles."
+      ]
     }
   }
 }

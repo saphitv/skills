@@ -11,3 +11,4 @@ upload-file
 statechart
 retro
 improve
+bug-hunt
