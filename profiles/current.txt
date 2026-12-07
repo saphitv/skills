@@ -12,3 +12,4 @@ statechart
 retro
 improve
 bug-hunt
+hill-climb

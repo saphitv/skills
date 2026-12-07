@@ -188,6 +188,13 @@
         "Maintain the bug-hunt skill and its bundled scripts/upload-pr-attachment helper in this repository; there is no configured external update source.",
         "Include bug-hunt in the current and security-testing profiles."
       ]
+    },
+    "hill-climb": {
+      "upstream": "local",
+      "adaptations": [
+        "Maintain the hill-climb skill in this repository; there is no configured external update source.",
+        "Include hill-climb in the current and security-testing profiles."
+      ]
     }
   }
 }

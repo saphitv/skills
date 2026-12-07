@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hill Climb"
+  short_description: "Iteratively improve code, UI, or text using blind A/B pairwise comparisons"
+  default_prompt: "Use $hill-climb to iteratively improve this target on the current branch using blind A/B comparisons."

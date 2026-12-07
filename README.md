@@ -1,6 +1,6 @@
 # Agent skills
 
-Personal skills for Codex and Claude Code. The current profile installs the nine skills from [Theo Browne's tstack](https://github.com/t3dotgg/tstack), the locally maintained `upload-file` and `bug-hunt` skills, pstack’s `statechart` skill, Matt Pocock’s `retro` skill, and shadcn’s `improve` skill.
+Personal skills for Codex and Claude Code. The current profile installs the nine skills from [Theo Browne's tstack](https://github.com/t3dotgg/tstack), the locally maintained `upload-file`, `bug-hunt`, and `hill-climb` skills, pstack’s `statechart` skill, Matt Pocock’s `retro` skill, and shadcn’s `improve` skill.
 
 ## Active skills
 
@@ -20,8 +20,9 @@ Personal skills for Codex and Claude Code. The current profile installs the nine
 | `statechart` | Check a TLA+ model and draw its states and shortest bug paths as Mermaid. |
 | `improve` | Audit a codebase and write self-contained implementation plans for other agents. |
 | `bug-hunt` | Autonomously find real UI bugs, record before/after videos, and deliver a babysat PR. |
+| `hill-climb` | Iteratively improve code, UI, or writing on the current branch using blind A/B comparisons. |
 
-[`profiles/current.txt`](profiles/current.txt) selects all fourteen skills. [`profiles/tstack.txt`](profiles/tstack.txt) selects the nine upstream skills. [`profiles/default`](profiles/default) selects `current`.
+[`profiles/current.txt`](profiles/current.txt) selects all fifteen skills. [`profiles/tstack.txt`](profiles/tstack.txt) selects the nine upstream skills. [`profiles/default`](profiles/default) selects `current`.
 
 Council defaults to Claude Opus 5.5 at `high`, GPT-6.2 Sol at `high`, and GPT-6.2 Astra at `high`. Gemini 4 Neon joins automatically when available, preferring local Antigravity and falling back to a linked environment if local Antigravity cannot run it. Explicitly named council members or effort settings override these defaults. The council reports unavailable members and resolves provider account IDs from the live catalog on each machine.
 
@@ -84,7 +85,7 @@ Other sources checked on 2026-11-04:
 
 ## Update skills
 
-[`upstreams.json`](upstreams.json) records one update source for each active skill. The nine tstack skills track `t3dotgg/tstack`; statechart tracks `cursor/plugins` under `pstack/`; retro and its bundled writing guide track `mattpocock/skills`; improve tracks `shadcn/improve`; the optional security audit trial tracks `cloudflare/security-audit-skill`; `upload-file` and `bug-hunt` are maintained locally.
+[`upstreams.json`](upstreams.json) records one update source for each active skill. The nine tstack skills track `t3dotgg/tstack`; statechart tracks `cursor/plugins` under `pstack/`; retro and its bundled writing guide track `mattpocock/skills`; improve tracks `shadcn/improve`; the optional security audit trial tracks `cloudflare/security-audit-skill`; `upload-file`, `bug-hunt`, and `hill-climb` are maintained locally.
 
 1. Run `python3 scripts/check-upstreams.py` to find upstream changes.
 2. Review every changed tracked path, including supporting scripts and the license. Preserve local adaptations recorded in the map.
