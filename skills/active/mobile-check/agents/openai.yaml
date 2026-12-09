@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mobile Check"
+  short_description: "Read-only mobile UI check of touched pages at iPhone SE size with screenshots"
+  default_prompt: "Use $mobile-check to inspect the pages touched in this branch or PR at iPhone SE size without changing code, and report confirmed issues with screenshots."

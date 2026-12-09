@@ -195,6 +195,13 @@
         "Maintain the hill-climb skill in this repository; there is no configured external update source.",
         "Include hill-climb in the current and security-testing profiles."
       ]
+    },
+    "mobile-check": {
+      "upstream": "local",
+      "adaptations": [
+        "Maintain the mobile-check skill in this repository; there is no configured external update source.",
+        "Include mobile-check in the current and security-testing profiles."
+      ]
     }
   }
 }
