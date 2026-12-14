@@ -202,6 +202,13 @@
         "Maintain the mobile-check skill in this repository; there is no configured external update source.",
         "Include mobile-check in the current and security-testing profiles."
       ]
+    },
+    "agent-feedback": {
+      "upstream": "local",
+      "adaptations": [
+        "Maintain the optional agent-feedback pilot skill in this repository; there is no configured external update source.",
+        "Keep agent-feedback outside profiles/current.txt and profiles/default for explicit pilot installation."
+      ]
     }
   }
 }

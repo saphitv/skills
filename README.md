@@ -77,6 +77,23 @@ Other sources checked on 2026-11-04:
 - [Trail of Bits skills](https://github.com/trailofbits/skills) includes focused tools such as `differential-review`, `variant-analysis`, and `fp-check`. These are useful candidates for later trials, rather than a single replacement for Cloudflare's repository-wide workflow.
 - [Sentry security-review](https://github.com/getsentry/skills/tree/main/skills/security-review) provides a focused file/diff review. Its current instructions include a blanket exclusion for authenticated code paths and unconditional pattern-based flags; review those rules before adopting it for access-control audits.
 
+## Agent feedback pilot
+
+`agent-feedback` is an optional, locally maintained pilot skill that stays outside [`profiles/current.txt`](profiles/current.txt) and [`profiles/default`](profiles/default). During normal coding, it auto-discovers when an agent hits concrete, unexpected, recurring, or costly tooling, documentation, setup, or shared workflow problems, checks reviewed hints via `search_known_issues` when available, and sends one concise best-effort `report_issue` report without changing task scope or blocking work.
+
+Install just the pilot in Codex and Claude Code:
+
+```sh
+CODEX_HOME="$HOME/.codex" ./scripts/install.sh agent-feedback
+```
+
+A normal install continues to use `current` and does not add or reinstall the pilot. To remove the installed pilot, inspect the status first. Pruning removes **all** stale managed entries. Only proceed if the pilot is the sole stale skill or you also intend to remove the others.
+
+```sh
+CODEX_HOME="$HOME/.codex" ./scripts/install.sh status --profile current
+CODEX_HOME="$HOME/.codex" ./scripts/install.sh prune --profile current --yes
+```
+
 ## Requirements
 
 - An authenticated GitHub CLI, `gh`, for PR workflows.
@@ -86,7 +103,7 @@ Other sources checked on 2026-11-04:
 
 ## Update skills
 
-[`upstreams.json`](upstreams.json) records one update source for each active skill. The nine tstack skills track `t3dotgg/tstack`; statechart tracks `cursor/plugins` under `pstack/`; retro and its bundled writing guide track `mattpocock/skills`; improve tracks `shadcn/improve`; the optional security audit trial tracks `cloudflare/security-audit-skill`; `upload-file`, `bug-hunt`, `hill-climb`, and `mobile-check` are maintained locally.
+[`upstreams.json`](upstreams.json) records one update source for each active skill. The nine tstack skills track `t3dotgg/tstack`; statechart tracks `cursor/plugins` under `pstack/`; retro and its bundled writing guide track `mattpocock/skills`; improve tracks `shadcn/improve`; the optional security audit trial tracks `cloudflare/security-audit-skill`; `upload-file`, `bug-hunt`, `hill-climb`, `mobile-check`, and the optional `agent-feedback` pilot are maintained locally.
 
 1. Run `python3 scripts/check-upstreams.py` to find upstream changes.
 2. Review every changed tracked path, including supporting scripts and the license. Preserve local adaptations recorded in the map.
