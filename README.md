@@ -8,7 +8,7 @@ Personal skills for Codex and Claude Code. The current profile installs the nine
 | --- | --- |
 | `full-send` | Complete, validate, review, file, monitor, and merge a PR. |
 | `full-stop` | Prepare a PR for the user to merge. |
-| `council` | Request reviews from Claude Opus 5.5, GPT-6.2 Sol, GPT-6.2 Astra, and Gemini 4 Neon when available. |
+| `council` | Request reviews from Claude Opus 5.5, GPT-6.3 Astra, and Gemini 4 Neon when available. |
 | `sol-loop` | Repeat reviews with GPT Sol until agreement. |
 | `file-pr` | File a concise PR focused on the problem. |
 | `takeover` | Finish an existing PR, branch, or agent thread while preserving contributor credit. |
@@ -25,7 +25,7 @@ Personal skills for Codex and Claude Code. The current profile installs the nine
 
 [`profiles/current.txt`](profiles/current.txt) selects all sixteen skills. [`profiles/tstack.txt`](profiles/tstack.txt) selects the nine upstream skills. [`profiles/default`](profiles/default) selects `current`.
 
-Council defaults to Claude Opus 5.5 at `high`, GPT-6.2 Sol at `high`, and GPT-6.2 Astra at `high`. Gemini 4 Neon joins automatically when available, preferring local Antigravity and falling back to a linked environment if local Antigravity cannot run it. Explicitly named council members or effort settings override these defaults. The council reports unavailable members and resolves provider account IDs from the live catalog on each machine.
+Council defaults to Claude Opus 5.5 and GPT-6.3 Astra, both at `high` effort. Use `council 9` to request a score of at least 9/10 from each reviewer. Gemini 4 Neon joins automatically when available, preferring local Antigravity and falling back to a linked environment if local Antigravity cannot run it. Explicitly named council members or effort settings override these defaults. The council reports unavailable members and resolves provider account IDs from the live catalog on each machine.
 
 ## Install
 

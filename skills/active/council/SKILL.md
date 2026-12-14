@@ -5,18 +5,14 @@ description: Trigger this if the user says 'council'.
 
 # Council
 
-Before an audit, address outstanding PR comments, fix known issues, and run
-relevant checks. Give council the updated implementation; do not defer known
-fixes until reviews return. If the user wants to discard the implementation
-and explore new ideas, skip fixes to code being replaced.
+Before auditing, address outstanding PR comments, fix known issues, and run
+relevant checks. Skip fixes to code the user wants to replace.
 
-Bring in delegates to help with the user's request, usually for review or
-feedback. Use the following members and effort settings unless the user
-specifies different ones:
+Run the following read-only delegates in parallel unless the user specifies
+different members or effort settings.
 
 - Anthropic Claude Opus 5.5 (`claude-opus-5-5`), effort `high`.
-- OpenAI GPT-6.2 Sol (`gpt-6.2-sol`), reasoning effort `high`.
-- OpenAI GPT-6.2 Astra (`gpt-6.2-astra`), reasoning effort `high`.
+- OpenAI GPT-6.3 Astra (`gpt-6.3-astra`), reasoning effort `high`.
 - Include Gemini 4 Neon (`gemini-4-neon`) automatically whenever Antigravity
   can run it as a delegate. Check local `orchestrator_capabilities` first and
   use the current machine's resolved Antigravity provider instance. If local
@@ -36,22 +32,29 @@ Then use `delegate_task` to start one delegate per model in parallel.
 Elsewhere, use the harness's subagent tools. Report any unavailable member or
 required effort. Use the requested model IDs without substitutions.
 
-Give each delegate the request and relevant context. For review or feedback,
-keep their work read-only. Collect their responses and summarize the useful
-findings, disagreements, and recommended next steps.
+Give each delegate the request and relevant context. For code reviews or
+`council N`, ask each delegate for a score out of 10. Ask them to flag
+low-value or redundant tests. When proof is provided for a narrow fix or UI
+polish, they should not deduct points for missing permanent tests.
 
-Do not wait idle. When a result arrives, check its findings against the code
-at once and decide what to fix while the other delegates run. Do not edit
-files while a delegate still reviews the same checkout. If the user's
-instructions mark a delegate as non-blocking, do not wait for it; treat a
-late result as feedback and do not record its score.
+## Running rounds
 
-For a code review, ask each delegate for a score out of 10.
-Count each full review pass as one round.
-A fresh review after fixes starts a new round.
+- Verify findings against the code as they arrive. Wait until the round
+  finishes before editing files. If the user marks a delegate as non-blocking,
+  treat late results as feedback and omit the late score.
+- Fix confirmed issues, rerun relevant checks, and request a fresh round.
+  For `council N`, continue until each participating reviewer scores at least
+  `N/10`. Otherwise continue until the reviewers are satisfied.
+- Avoid adding tests or helpers solely to chase higher scores. If review
+  changes start to increase the PR size substantially, stop and check with
+  the user.
 
-If the work ends in a pull request, put the results in the PR description.
-Put this section before the model and harness line at the end:
+## Reporting
+
+Report results in the thread, including useful findings, disagreements and
+next steps. Count each full review pass as a round. If a PR is open, edit its
+description to place the table before the final attribution line. Do not post
+a separate comment. Adapt the example to the actual participants and rounds.
 
 ```markdown
 ## Council review
@@ -61,18 +64,8 @@ Rounds: 2
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
 | Claude Opus 5.5 | 7/10 | 9/10 |
-| GPT-6.2 Sol | 8/10 | 10/10 |
-| GPT-6.2 Astra | 7/10 | 9/10 |
+| GPT-6.3 Astra | 7/10 | 9/10 |
 | Gemini 4 Neon | 7/10 | 9/10 |
 ```
 
-If a delegate gives no score, write `no score`. Do not invent one.
-If the PR is open, edit the description. Do not post a comment for this.
-If there is no PR, put the same results in the final reply only.
-
-If you agree with their recommendations, make the changes and request a fresh
-review after. Continue this process until all delegates are satisfied with the
-outcome.
-
-Do not let repeated reviews result in scope creep. It is your job to fight to
-keep scope limited.
+Write `no score` if a delegate omits one. Never invent a score.
